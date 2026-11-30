@@ -29,7 +29,7 @@ export default function Home() {
       </section>
 
       {/* Books and workbooks: the memorable moment */}
-      <section className="bg-deep py-28 text-paper">
+      <section className="bg-sand py-28 text-navy">
         <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 md:grid-cols-2">
           <div className="flex items-end justify-center gap-6 md:justify-start">
             <Book3D title="Healing Demystified" author="Dr Val Oje" />
@@ -37,21 +37,21 @@ export default function Home() {
           </div>
           <div>
             <h2 className="font-serif text-4xl leading-tight md:text-5xl">Read the book. Then work through it.</h2>
-            <p className="mt-6 max-w-lg text-paper/70">
+            <p className="mt-6 max-w-lg text-text/75">
               Every book comes with a workbook you can complete online: reflections, exercises and a record of where you stopped.
             </p>
-            <div className="mt-8 border border-paper/15 p-6">
-              <div className="mb-3 flex justify-between text-sm"><span>Your workbook</span><span className="text-gold">4 of 10 chapters</span></div>
+            <div className="mt-8 border border-navy/15 bg-paper p-6">
+              <div className="mb-3 flex justify-between text-sm"><span>Your workbook</span><span className="text-gold-deep">4 of 10 chapters</span></div>
               <Progress value={40} />
               <ul className="mt-5 space-y-2 text-sm">
                 {chapters.map((c) => (
-                  <li key={c.n} className={c.done ? "text-paper/50" : "text-paper"}>
-                    <span className="mr-3 inline-block w-5 text-gold">{c.done ? "✓" : c.n}</span>Chapter {c.n}: {c.title}
+                  <li key={c.n} className={c.done ? "text-navy/45" : "text-navy"}>
+                    <span className="mr-3 inline-block w-5 text-gold-deep">{c.done ? "✓" : c.n}</span>Chapter {c.n}: {c.title}
                   </li>
                 ))}
               </ul>
             </div>
-            <Link href="/books" className="mt-8 inline-block bg-gold px-7 py-3.5 text-sm font-semibold text-deep transition-colors hover:bg-paper">Browse books and workbooks</Link>
+            <Link href="/books" className="mt-8 inline-block bg-navy px-7 py-3.5 text-sm font-semibold text-paper transition-colors hover:bg-deep">Browse books and workbooks</Link>
           </div>
         </div>
       </section>
@@ -80,7 +80,7 @@ export default function Home() {
           <ul className="mt-10 divide-y divide-navy/15 border-y border-navy/15">
             {events.map((e) => (
               <li key={e.title} className="flex items-center gap-6 py-6">
-                <div className="w-16 font-serif text-navy"><span className="block text-3xl">{e.day}</span><span className="text-sm text-gold">{e.month}</span></div>
+                <div className="w-16 font-serif text-navy"><span className="block text-3xl">{e.day}</span><span className="text-sm text-gold-deep">{e.month}</span></div>
                 <div className="flex-1"><p className="font-medium text-navy">{e.title}</p><p className="text-sm text-text/60">{e.where}</p></div>
                 <span className="text-sm text-navy/70">{e.who}</span>
               </li>
