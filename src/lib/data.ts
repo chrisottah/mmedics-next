@@ -98,3 +98,8 @@ export const modules = [
   { title: "[Module title]", text: "[Placeholder] What this part of the training covers and what students will be able to do afterwards." },
   { title: "[Module title]", text: "[Placeholder] What this part of the training covers and what students will be able to do afterwards." },
 ];
+
+// Placeholder pricing. Replace with real prices and currency (or load from your backend).
+export const currency = "$";
+export const prices: Record<string, number> = { "healing-demystified": 15, "dr-uzo-book": 12 };
+export const money = (n: number) => `${currency}${n.toFixed(2)}`;

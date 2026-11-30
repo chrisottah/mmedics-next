@@ -3,10 +3,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { nav } from "@/lib/data";
+import { useStore } from "@/lib/store";
 
 export default function Header() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  const { user, basket } = useStore();
 
   useEffect(() => {
     const f = () => setSolid(window.scrollY > 24);
@@ -33,6 +35,8 @@ export default function Header() {
               )}
             </div>
           ))}
+          <Link href="/basket" className="ml-3 px-2 py-2 text-sm text-navy/75 hover:text-gold-deep">Basket{basket.length ? ` (${basket.length})` : ""}</Link>
+          <Link href={user ? "/account" : "/login"} className="ml-1 border border-navy/30 px-4 py-2 text-sm text-navy transition-colors hover:border-navy">{user ? "My library" : "Sign in"}</Link>
         </nav>
 
         <button onClick={() => setOpen(!open)} aria-expanded={open} className="text-sm text-navy md:hidden">
@@ -48,6 +52,8 @@ export default function Header() {
               {nav.flatMap((n) => n.children ?? [n]).map((l) => (
                 <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-2 font-serif text-2xl text-navy">{l.label}</Link>
               ))}
+              <Link href="/basket" onClick={() => setOpen(false)} className="py-2 font-serif text-2xl text-navy">Basket{basket.length ? ` (${basket.length})` : ""}</Link>
+              <Link href={user ? "/account" : "/login"} onClick={() => setOpen(false)} className="py-2 font-serif text-2xl text-navy">{user ? "My library" : "Sign in"}</Link>
             </div>
           </motion.nav>
         )}

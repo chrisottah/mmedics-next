@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Book3D from "@/components/Book3D";
 import WorkbookPreview from "@/components/WorkbookPreview";
+import AddToBasket from "@/components/AddToBasket";
 import { books, formats, learnPoints } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -28,8 +29,9 @@ export default async function Book({ params }: { params: Promise<{ slug: string 
             <h1 className="mt-2 font-serif text-5xl font-light leading-[1.02] text-navy md:text-7xl">{b.title}</h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-text/75">{b.blurb}</p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <a href="#" className="bg-navy px-7 py-3.5 text-sm font-semibold text-paper transition-colors hover:bg-deep">Buy the book</a>
+              <AddToBasket slug={b.slug} />
               <a href="#workbook" className="border border-navy/30 px-7 py-3.5 text-sm text-navy transition-colors hover:border-navy">Try the workbook</a>
+              <Link href={`/workbook/${b.slug}`} className="border border-navy/30 px-7 py-3.5 text-sm text-navy transition-colors hover:border-navy">Open my workbook</Link>
             </div>
           </div>
           <div className="flex justify-center md:justify-end"><Book3D title={b.title} author={b.authorName} from={b.from} to={b.to} className="w-64 sm:w-72" /></div>
